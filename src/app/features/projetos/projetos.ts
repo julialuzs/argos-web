@@ -71,6 +71,8 @@ export class Projetos implements OnInit {
           const atualizado = projetos.find((projeto) => projeto.guid === selecionado.guid);
           if (atualizado) {
             this.projetoSelecionadoService.selecionar(atualizado);
+          } else {
+            this.projetoSelecionadoService.limpar();
           }
         }
       },
@@ -124,7 +126,25 @@ export class Projetos implements OnInit {
   }
 
   excluirProjeto(projeto: Projeto) {
-    console.log('excluir', projeto);
+    this.projetoService.excluirProjeto(projeto.guid).subscribe({
+      next: () => {
+        this.projetos.update((lista) => lista.filter((item) => item.guid !== projeto.guid));
+        if (this.estaSelecionado(projeto)) {
+          this.projetoSelecionadoService.limpar();
+        }
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Projeto excluído',
+        });
+      },
+      error: () => {
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Não foi possível excluir',
+          detail: 'Tente novamente mais tarde.',
+        });
+      },
+    });
   }
 
   private executarComandoMenu(acao: (projeto: Projeto) => void) {

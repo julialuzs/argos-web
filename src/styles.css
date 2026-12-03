@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import 'tailwindcss-primeui';
 @import 'primeicons/primeicons.css';
+/* Global de propósito: o Prism injeta os tokens via innerHTML, fora do encapsulamento do componente. */
+@import './styles/prism-themes.css';
 
 @font-face {
   font-family: 'Inter Variable';

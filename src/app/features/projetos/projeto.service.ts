@@ -29,6 +29,10 @@ export class ProjetoService {
     return this.http.post<void>(`${environment.apiUrl}${this.baseUrl}`, request);
   }
 
+  excluirProjeto(guid: string): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}${this.baseUrl}/${guid}`);
+  }
+
   editarProjeto(projeto: Projeto): Observable<void> {
     const request: ProjetoRequest = {
       nome: projeto.nome,

@@ -22,6 +22,7 @@ import paginator from '@primeuix/themes/aura/paginator';
 import password from '@primeuix/themes/aura/password';
 import popover from '@primeuix/themes/aura/popover';
 import ripple from '@primeuix/themes/aura/ripple';
+import select from '@primeuix/themes/aura/select';
 import selectbutton from '@primeuix/themes/aura/selectbutton';
 // @ts-expect-error -- @primeuix/themes does not ship types for this subpath
 import sidebar from '@primeuix/themes/aura/sidebar';
@@ -57,6 +58,7 @@ export const argosPreset = definePreset(
       password,
       popover,
       ripple,
+      select,
       selectbutton,
       sidebar,
       tabs,
