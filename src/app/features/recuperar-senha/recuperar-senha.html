@@ -1,10 +1,17 @@
 <div class="h-full flex flex-col justify-center items-center gap-4 px-4">
-  <a routerLink="/" pButton variant="link" class="p-0">Voltar ao início</a>
   <p-card class="max-w-sm w-full">
     <ng-template #header>
       <div class="pl-4 pt-3">
-        <h1 class="text-xl font-bold pb-2">Argos</h1>
-        <h2 class="text-base">Informe o e-mail cadastrado e defina uma nova senha:</h2>
+        <a routerLink="/" pButton variant="link" class="mb-4" [attr.aria-label]="'Voltar ao início'"
+          ><svg data-p-icon="arrow-left"></svg> Voltar ao início</a
+        >
+        <h1 class="text-xl font-bold pb-2" [attr.aria-label]="'Argos'">Argos</h1>
+        <h2
+          class="text-base"
+          [attr.aria-label]="'Informe o e-mail cadastrado e defina uma nova senha'"
+        >
+          Informe o e-mail cadastrado e defina uma nova senha:
+        </h2>
       </div>
     </ng-template>
     <form [formGroup]="form" class="space-y-6 mt-3" autocomplete="off">

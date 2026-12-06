@@ -13,8 +13,9 @@ import { InputTextModule } from 'primeng/inputtext';
 import { InputPasswordModule } from 'primeng/inputpassword';
 import { LabelModule } from 'primeng/label';
 import { MessageModule } from 'primeng/message';
+import { ArrowLeft } from '@primeicons/angular/arrow-left';
 
-const icons = [CheckCircle];
+const icons = [CheckCircle, ArrowLeft];
 const primeNgModules = [
   InputPasswordModule,
   MessageModule,
