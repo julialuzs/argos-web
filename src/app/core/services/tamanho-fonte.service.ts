@@ -2,16 +2,16 @@ import { DOCUMENT, Service, computed, effect, inject, signal } from '@angular/co
 
 const STORAGE_KEY = 'tamanhoFonte';
 
-export type TamanhoFonte = 'padrao' | 'grande' | 'extra';
+export type TamanhoFonte = 'normal' | 'grande' | 'extra';
 
 export const CLASSES_TAMANHO_FONTE: Record<TamanhoFonte, string> = {
-  padrao: '',
+  normal: 'argos-fonte-normal',
   grande: 'argos-fonte-grande',
   extra: 'argos-fonte-extra',
 };
 
 export const ESCALAS_TAMANHO_FONTE: Record<TamanhoFonte, number> = {
-  padrao: 1,
+  normal: 1,
   grande: 1.25,
   extra: 1.5,
 };
@@ -21,7 +21,7 @@ export const OPCOES_TAMANHO_FONTE: {
   rotulo: string;
   preview: string;
 }[] = [
-  { valor: 'padrao', rotulo: 'Padrão', preview: '16px' },
+  { valor: 'normal', rotulo: 'Normal', preview: '16px' },
   { valor: 'grande', rotulo: 'Grande', preview: '20px' },
   { valor: 'extra', rotulo: 'Extra', preview: '24px' },
 ];
@@ -29,7 +29,7 @@ export const OPCOES_TAMANHO_FONTE: {
 const CLASSES_APLICAVEIS = Object.values(CLASSES_TAMANHO_FONTE).filter(Boolean);
 
 function isTamanhoFonte(valor: string | null): valor is TamanhoFonte {
-  return valor === 'padrao' || valor === 'grande' || valor === 'extra';
+  return valor === 'normal' || valor === 'grande' || valor === 'extra';
 }
 
 @Service()
@@ -69,6 +69,9 @@ export class TamanhoFonteService {
 
   private loadFromStorage(): TamanhoFonte {
     const salvo = localStorage.getItem(STORAGE_KEY);
-    return isTamanhoFonte(salvo) ? salvo : 'padrao';
+    if (salvo === 'padrao') {
+      return 'normal';
+    }
+    return isTamanhoFonte(salvo) ? salvo : 'grande';
   }
 }

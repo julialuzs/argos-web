@@ -21,11 +21,13 @@ describe('TamanhoFonteService', () => {
     limpar();
   });
 
-  it('deve iniciar no tamanho padrão', () => {
+  it('deve iniciar no tamanho grande', () => {
     const service = TestBed.inject(TamanhoFonteService);
+    TestBed.flushEffects();
 
-    expect(service.tamanhoFonte()).toBe('padrao');
-    expect(document.documentElement.classList.contains('argos-fonte-grande')).toBe(false);
+    expect(service.tamanhoFonte()).toBe('grande');
+    expect(document.documentElement.classList.contains('argos-fonte-grande')).toBe(true);
+    expect(document.documentElement.classList.contains('argos-fonte-normal')).toBe(false);
     expect(document.documentElement.classList.contains('argos-fonte-extra')).toBe(false);
   });
 
@@ -40,7 +42,7 @@ describe('TamanhoFonteService', () => {
     expect(localStorage.getItem('tamanhoFonte')).toBe('grande');
   });
 
-  it('deve trocar a classe ao mudar para extra e ao voltar ao padrão', () => {
+  it('deve trocar a classe ao mudar para extra e ao voltar ao normal', () => {
     const service = TestBed.inject(TamanhoFonteService);
 
     service.definir('extra');
@@ -48,11 +50,12 @@ describe('TamanhoFonteService', () => {
     expect(document.documentElement.classList.contains('argos-fonte-extra')).toBe(true);
     expect(document.documentElement.classList.contains('argos-fonte-grande')).toBe(false);
 
-    service.definir('padrao');
+    service.definir('normal');
     TestBed.flushEffects();
     expect(document.documentElement.classList.contains('argos-fonte-extra')).toBe(false);
     expect(document.documentElement.classList.contains('argos-fonte-grande')).toBe(false);
-    expect(localStorage.getItem('tamanhoFonte')).toBe('padrao');
+    expect(document.documentElement.classList.contains('argos-fonte-normal')).toBe(true);
+    expect(localStorage.getItem('tamanhoFonte')).toBe('normal');
   });
 
   it('deve restaurar o tamanho salvo no localStorage', () => {
@@ -65,12 +68,20 @@ describe('TamanhoFonteService', () => {
     expect(document.documentElement.classList.contains('argos-fonte-extra')).toBe(true);
   });
 
+  it('deve tratar o valor antigo padrao como normal', () => {
+    localStorage.setItem('tamanhoFonte', 'padrao');
+
+    const service = TestBed.inject(TamanhoFonteService);
+
+    expect(service.tamanhoFonte()).toBe('normal');
+  });
+
   it('deve expor a escala correspondente ao tamanho escolhido', () => {
     const service = TestBed.inject(TamanhoFonteService);
 
-    expect(service.escala()).toBe(1);
-    service.definir('grande');
     expect(service.escala()).toBe(1.25);
+    service.definir('normal');
+    expect(service.escala()).toBe(1);
     service.definir('extra');
     expect(service.escala()).toBe(1.5);
   });
