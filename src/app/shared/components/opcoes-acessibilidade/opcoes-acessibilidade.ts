@@ -21,7 +21,7 @@ const primeNgModules = [
 @Component({
   selector: 'app-opcoes-acessibilidade',
   imports: [FormsModule, ...primeNgModules],
-  templateUrl: './opcoes-acessibilidade.html'
+  templateUrl: './opcoes-acessibilidade.html',
 })
 export class OpcoesAcessibilidade {
   temaService = inject(TemaService);
@@ -29,13 +29,6 @@ export class OpcoesAcessibilidade {
 
   popoverTamanhoFonte = viewChild<Popover>('popoverTamanhoFonte');
   popoverTamanhoFonteAberto = signal(false);
-
-  rotuloTamanhoFonte(): string {
-    const atual = this.tamanhoFonteService.opcoes.find(
-      (opcao) => opcao.valor === this.tamanhoFonteService.tamanhoFonte(),
-    );
-    return `Tamanho da letra. Atual: ${atual?.rotulo ?? 'Padrão'}`;
-  }
 
   abrirTamanhoFonte(event: Event) {
     this.popoverTamanhoFonte()?.toggle(event);

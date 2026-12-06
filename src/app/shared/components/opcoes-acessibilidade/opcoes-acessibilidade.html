@@ -13,12 +13,13 @@
     pButton
     variant="outlined"
     class="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-emphasis transition-colors"
-    [attr.aria-label]="rotuloTamanhoFonte()"
+    [attr.aria-label]="'Tamanho da letra'"
     [attr.aria-expanded]="popoverTamanhoFonteAberto()"
     aria-haspopup="dialog"
     aria-controls="painel-tamanho-fonte"
     pTooltip="Tamanho da letra"
     tooltipPosition="bottom"
+    severity="contrast"
     (click)="abrirTamanhoFonte($event)"
   >
     <span class="text-sm font-semibold leading-none" aria-hidden="true">A+</span>
