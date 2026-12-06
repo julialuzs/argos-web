@@ -1,4 +1,6 @@
-<header class="sticky top-0 z-40 border-b border-surface bg-white/95 dark:bg-surface-900 backdrop-blur-sm">
+<header
+  class="sticky top-0 z-40 border-b border-surface bg-white/95 dark:bg-surface-900 backdrop-blur-sm"
+>
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
     <a
       href="#conteudo"
@@ -29,6 +31,7 @@
     </nav>
 
     <div class="flex shrink-0 items-center gap-2">
+      <app-opcoes-acessibilidade />
       <a routerLink="/login" pButton variant="outlined" size="small">Entrar</a>
       <a routerLink="/cadastro" pButton size="small">Criar conta</a>
     </div>
@@ -50,7 +53,7 @@
     </p>
     <div class="flex flex-wrap gap-3 pt-4">
       <a routerLink="/cadastro" pButton>Criar conta</a>
-      <a routerLink="/login" pButton variant="outlined">Entrar</a>
+      <a routerLink="/login" pButton variant="outlined" class="entrar">Entrar</a>
     </div>
   </div>
 
@@ -82,9 +85,6 @@
 <section id="por-que" tabindex="-1" class="landing-section border-t border-surface">
   <div class="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
     <h2 class="m-0 text-2xl font-semibold sm:text-3xl">Por que se preocupar com acessibilidade?</h2>
-    <!-- <p class="mt-2 mb-8 max-w-3xl text-surface-600 dark:text-surface-300">
-      Acessibilidade não é um extra: é inclusão, qualidade e, em muitos casos, obrigação legal.
-    </p> -->
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 pt-3">
       <p-card>
@@ -150,10 +150,6 @@
 <section id="o-que-faz" tabindex="-1" class="landing-section border-t border-surface">
   <div class="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
     <h2 class="m-0 text-2xl font-semibold sm:text-3xl">O que o Argos faz?</h2>
-    <!-- <p class="mt-2 mb-8 max-w-3xl text-surface-600 dark:text-surface-300">
-      Uma plataforma para auditoria contínua de acessibilidade web, com relatórios e histórico no
-      mesmo projeto.
-    </p> -->
 
     <div class="grid gap-4 md:grid-cols-3 pt-3">
       <p-card>

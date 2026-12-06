@@ -16,8 +16,9 @@ import { CardModule } from 'primeng/card';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { UsuarioRequest } from '@shared/services/usuario';
+import { ArrowLeft } from '@primeicons/angular/arrow-left';
 
-const icons = [CheckCircle];
+const icons = [CheckCircle, ArrowLeft];
 const primeNgModules = [
   InputPasswordModule,
   MessageModule,

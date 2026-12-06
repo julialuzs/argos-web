@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { RouterLink } from '@angular/router'; 
+import { RouterLink } from '@angular/router';
 import { Book } from '@primeicons/angular/book';
 import { Bolt } from '@primeicons/angular/bolt';
 import { ChartLine } from '@primeicons/angular/chart-line';
@@ -11,9 +11,10 @@ import { Search } from '@primeicons/angular/search';
 import { Sparkles } from '@primeicons/angular/sparkles';
 import { TimesCircle } from '@primeicons/angular/times-circle';
 import { Trophy } from '@primeicons/angular/trophy';
-import { Users } from '@primeicons/angular/users'; 
+import { Users } from '@primeicons/angular/users';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
+import { OpcoesAcessibilidade } from '@shared/components/opcoes-acessibilidade/opcoes-acessibilidade';
 
 const icons = [
   Users,
@@ -29,9 +30,11 @@ const icons = [
   InfoCircle,
 ];
 
+const primeNgModules = [ButtonModule, CardModule];
+
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink, ButtonModule, CardModule, ...icons],
+  imports: [RouterLink, OpcoesAcessibilidade, ...primeNgModules, ...icons],
   templateUrl: './landing.html',
   styleUrl: './landing.css',
 })

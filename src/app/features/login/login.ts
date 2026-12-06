@@ -12,9 +12,10 @@ import { MessageModule } from 'primeng/message';
 import { InputTextModule } from 'primeng/inputtext';
 import { LabelModule } from 'primeng/label';
 import { AuthService } from '@core/services/auth.service';
-import { CardModule } from 'primeng/card';
+import { CardModule } from 'primeng/card'; 
+import { ArrowLeft } from '@primeicons/angular/arrow-left';
 
-const icons = [Eye, EyeSlash];
+const icons = [Eye, EyeSlash, ArrowLeft];
 const primeNgModules = [
   InputPasswordModule,
   MessageModule,

@@ -17,7 +17,7 @@ import { DividerModule } from 'primeng/divider';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { AuthService } from '@core/services/auth.service';
 import { TemaService } from '@core/services/tema.service';
-import { TamanhoFonte, TamanhoFonteService } from '@core/services/tamanho-fonte.service';
+import { TamanhoFonteService } from '@core/services/tamanho-fonte.service';
 import { Menu, MenuModule } from 'primeng/menu';
 import { MenuItem, MessageService } from 'primeng/api';
 import { TooltipModule } from 'primeng/tooltip';
@@ -27,6 +27,7 @@ import { ProjetoService } from '@features/projetos/projeto.service';
 import { Projeto } from '@shared/models/projeto';
 import { PrimeiraLetraPipe } from '@shared/pipes/primeira-letra-pipe';
 import { AppBreadcrumb } from '@shared/components/breadcrumb/breadcrumb';
+import { OpcoesAcessibilidade } from '@shared/components/opcoes-acessibilidade/opcoes-acessibilidade';
 
 const primeNgModules = [
   SidebarModule,
@@ -38,11 +39,8 @@ const primeNgModules = [
   PIcon,
   ButtonModule,
   DividerModule,
-  ToggleSwitchModule,
   MenuModule,
   TooltipModule,
-  PopoverModule,
-  SelectButtonModule,
 ];
 
 const icons = [SignOut];
@@ -74,6 +72,7 @@ interface NavItem {
     AppBreadcrumb,
     ...primeNgModules,
     ...icons,
+    OpcoesAcessibilidade,
   ],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
@@ -175,21 +174,6 @@ export class Layout implements OnInit {
   rotuloSeletorProjeto(): string {
     const projeto = this.projetoSelecionado();
     return projeto ? `Projeto atual: ${projeto.nome}. Clique para trocar.` : 'Selecione um projeto';
-  }
-
-  rotuloTamanhoFonte(): string {
-    const atual = this.tamanhoFonteService.opcoes.find(
-      (opcao) => opcao.valor === this.tamanhoFonteService.tamanhoFonte(),
-    );
-    return `Tamanho da letra. Atual: ${atual?.rotulo ?? 'Padrão'}`;
-  }
-
-  abrirTamanhoFonte(event: Event) {
-    this.popoverTamanhoFonte()?.toggle(event);
-  }
-
-  definirTamanhoFonte(valor: TamanhoFonte) {
-    this.tamanhoFonteService.definir(valor);
   }
 
   onNavClick(event: Event, item: HeaderNavItem) {
