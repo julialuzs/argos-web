@@ -7,7 +7,7 @@
           type="button"
           pButton
           variant="link"
-          class="mb-4"
+          class="mb-4 text-primary-700! dark:text-primary-300!"
           [attr.aria-label]="'Voltar ao início'"
         >
           <svg data-p-icon="arrow-left"></svg> Voltar ao início
@@ -125,12 +125,24 @@
 
     <ng-template #footer>
       <div class="flex flex-col gap-4 mt-6">
-        <button pButton type="submit" (click)="onSubmit()" [disabled]="loading() || !formValido">
+        <button
+          pButton
+          type="submit"
+          (click)="onSubmit()"
+          [disabled]="loading() || !formValido"
+          class="border-primary-700! bg-primary-700! text-white! hover:border-primary-800! hover:bg-primary-800!"
+        >
           Cadastrar
         </button>
         <div class="mt-2 text-center text-surface-500 text-sm">
           Já possui conta?
-          <button type="button" pButton variant="link" (click)="redirectLogin()" class="p-0">
+          <button
+            type="button"
+            pButton
+            variant="link"
+            (click)="redirectLogin()"
+            class="p-0 text-primary-700! dark:text-primary-300!"
+          >
             Fazer login
           </button>
         </div>

@@ -22,14 +22,6 @@
   top: 0.75rem;
 }
 
-.entrar {
-  background-color: #fff;
-}
-
-:host-context(.argos-dark) .entrar {
-  background-color: transparent;
-}
-
 .landing-section {
   scroll-margin-top: 5.5rem;
 }

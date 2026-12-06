@@ -32,8 +32,21 @@
 
     <div class="flex shrink-0 items-center gap-2">
       <app-opcoes-acessibilidade />
-      <button routerLink="/login" pButton variant="outlined">Entrar</button>
-      <button routerLink="/cadastro" pButton>Criar conta</button>
+      <button
+        routerLink="/login"
+        pButton
+        variant="outlined"
+        class="text-primary-700! dark:text-primary-300!"
+      >
+        Entrar
+      </button>
+      <button
+        routerLink="/cadastro"
+        pButton
+        class="border-primary-700! bg-primary-700! text-white! hover:border-primary-800! hover:bg-primary-800!"
+      >
+        Criar conta
+      </button>
     </div>
   </div>
 </header>
@@ -52,8 +65,19 @@
       evolução no dashboard, pela interface, por linha de comando ou em uma pipeline.
     </p>
     <div class="flex flex-wrap gap-3 pt-4">
-      <a routerLink="/cadastro" pButton>Criar conta</a>
-      <a routerLink="/login" pButton variant="outlined" class="entrar">Entrar</a>
+      <a
+        routerLink="/cadastro"
+        pButton
+        class="border-primary-700! bg-primary-700! text-white! hover:border-primary-800! hover:bg-primary-800!"
+        >Criar conta</a
+      >
+      <a
+        routerLink="/login"
+        pButton
+        variant="outlined"
+        class="bg-white! text-primary-700! dark:bg-transparent! dark:text-primary-300!"
+        >Entrar</a
+      >
     </div>
   </div>
 
